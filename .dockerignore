@@ -3,6 +3,7 @@ node_modules
 .git
 .agents
 .claude
-apps/mobile
+apps/mobile/*
+!apps/mobile/package.json
 **/dist
 docs
