@@ -16,6 +16,10 @@ paths: []
 
 None recorded yet. `git-flow-master` reads the strategy and its policy from the `git_strategy:` block of `.agents/project.yaml`; an exception this project accepts on purpose (a host rule it bypasses, a divergence it keeps) is written here, with its reason, by the people who decided it.
 
+## Known boilerplate-test exclusions (this repository)
+
+The root `test` script skips two groups of boilerplate maintainer tests that fail on a fresh scaffold, whatever the app code does: the `local_build` writer tests (`cli/lib/stack-descriptor.test.ts`, which expect a bare boolean line in `.agents/project.yaml` while the shipped file carries a trailing comment) and the browser disk-profile parity test (`cli/lib/updater-parity.test.ts`, tripped by a community skill the installer adds). Remove the `--test-name-pattern` guard in `package.json` once the boilerplate fixes both.
+
 ## Project context skills
 
 The `<aspect>-context` skills this project created (`/project-context context-skill`), one row each. The prompt hook routes a prompt that matches a row's Triggers to that skill's `SKILL.md`, and `bun run docs:check` counts a skill listed here as rostered. This file survives `bun sync`, so a row here keeps routing after every update; the shared skills section does not. Triggers are backticked, case-insensitive regexes separated by commas; write a `|` inside one as `\|`. The optional `Unless` column lists backticked section ids or project-skill slugs: when one of those rows fires on the same prompt, this row does not route, unless the prompt names this skill or a `ROUTE-SCOPE:` line names its id. Use it for a broad row, such as a persona skill, that must stay off coding prompts. Add the column to the header too, or no reader sees it.
