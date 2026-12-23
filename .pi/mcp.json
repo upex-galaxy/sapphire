@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "context7": {
+      "command": "bunx",
+      "args": ["-y", "@upstash/context7-mcp"],
+      "exposure": "deferred",
+      "description": "Official library and framework docs: resolve a library id, then query its docs"
+    }
+  }
+}
