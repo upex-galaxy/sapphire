@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: sapphire
+      POSTGRES_PASSWORD: sapphire
+      POSTGRES_DB: sapphire
+    ports:
+      - '5432:5432'
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U sapphire -d sapphire]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://sapphire:sapphire@db:5432/sapphire
+      REFERENCE_NOW: '2027-01-04T09:00:00.000Z'
+      JWT_SECRET: sapphire-compose-secret
+      ENABLE_ADMIN: 'true'
+      DB_POOL_MAX: '10'
+    ports:
+      - '8787:8787'
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 512M
