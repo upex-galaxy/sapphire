@@ -130,7 +130,7 @@ testing:
 # adds the agents you select (it never removes one); edit the list to drop one.
 # The boilerplate itself always checks every harness, whatever this says.
 # Read directly by cli/lib/harness-selection.ts (not a {{VAR}} token) -> skipped by vars:check.
-harnesses: null # TODO: e.g. [claude]
+harnesses: [claude, opencode, codex, pi, antigravity, copilot] # TODO: e.g. [claude]
 
 # Git workflow for THIS project — the SOURCE OF TRUTH read by the git-flow-master skill
 # before any git/gh operation. Ships `solo-main` as a DEFAULT — `meta.strategy_source` says
