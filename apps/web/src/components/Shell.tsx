@@ -99,9 +99,9 @@ export function Header() {
   return (
     <header className="header">
       <div className="header-inner">
-        <a className="brand" href="#/" aria-label="Sapphire">
+        <a className="brand" href="#/" aria-label="UPEX Sapphire">
           <Logo />
-          Sapphire
+          UPEX Sapphire
         </a>
         {user && (
           <nav className="nav" aria-label="Main">

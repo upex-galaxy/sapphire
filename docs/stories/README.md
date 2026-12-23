@@ -1,4 +1,4 @@
-# Sapphire shift-left user stories (Dojo Ed. 6)
+# UPEX Sapphire shift-left user stories (Dojo Ed. 6)
 
 Six stories, one per testing layer. Each one is meant for a three-amigos session **before** anyone tests: read it, find what is ambiguous, ask, then write test ideas. Every story lists the API it touches and the `data-testid` / `testID` values you can rely on (same names on web and mobile, see [`../test-ids.md`](../test-ids.md)).
 
