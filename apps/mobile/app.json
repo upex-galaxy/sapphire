@@ -1,0 +1,26 @@
+{
+  "expo": {
+    "name": "Sapphire",
+    "slug": "sapphire",
+    "scheme": "sapphire",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0a2260"
+    },
+    "ios": { "supportsTablet": false, "bundleIdentifier": "org.upexgalaxy.sapphire" },
+    "android": {
+      "package": "org.upexgalaxy.sapphire",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0a2260"
+      },
+      "usesCleartextTraffic": true
+    },
+    "plugins": ["expo-status-bar"]
+  }
+}

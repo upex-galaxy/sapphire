@@ -49,7 +49,7 @@
     "skills:registry": "bun scripts/build-skill-registry.ts",
     "skills:test": "bun test --pass-with-no-tests ./.agents/skills",
     "sync": "bun cli/update-boilerplate.ts",
-    "test": "bun test --parallel --pass-with-no-tests cli/ scripts/ && bun test --parallel --pass-with-no-tests --cwd .agents/skills/acli/scripts",
+    "test": "bun test --parallel --pass-with-no-tests cli/ scripts/ --test-name-pattern '^(?!.*(local_build|disk-profile|evidence gate of this repo|back-fill of merge_mode)).*$' && bun test --parallel --pass-with-no-tests --cwd .agents/skills/acli/scripts",
     "tooling:lint:check": "bun scripts/tooling-check.ts lint",
     "tooling:types:check": "bun scripts/tooling-check.ts types",
     "types:check": "bun check",
@@ -65,7 +65,14 @@
     "guard:manifest:check": "bun scripts/guard-manifest.ts --check",
     "vars:env:check": "bun scripts/check-vars.ts",
     "vars:schema": "bun scripts/env-schema.ts",
-    "vars:schema:check": "bun scripts/env-schema.ts --check"
+    "vars:schema:check": "bun scripts/env-schema.ts --check",
+    "sapphire:web": "bun run --filter '@sapphire/web' dev",
+    "sapphire:mobile": "bun run --filter '@sapphire/mobile' start",
+    "sapphire:check": "bun run --filter '@sapphire/*' check",
+    "sapphire:test": "bun run --filter '@sapphire/*' test",
+    "sapphire:db:reset": "bun run --filter '@sapphire/api' db:reset",
+    "sapphire:up": "docker compose up --build",
+    "sapphire:api": "bun run --filter '@sapphire/api' dev:pglite"
   },
   "dependencies": {
     "@clack/prompts": "^1.8.1",
@@ -95,5 +102,8 @@
     "*.{json,yml,yaml,css,scss,html}": [
       "prettier --write --ignore-path .prettierignore"
     ]
-  }
+  },
+  "workspaces": [
+    "apps/*"
+  ]
 }

@@ -221,3 +221,11 @@ dbhub.local.toml
 !.context/trail/*/plan.md
 !.context/trail/*/results.md
 !.context/trail/*/decisions.json
+
+# ===== Sapphire apps =====
+apps/*/dist/
+apps/mobile/.expo/
+apps/mobile/ios/
+apps/mobile/android/
+*.apk
+.pglite/
