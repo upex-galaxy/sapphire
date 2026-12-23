@@ -18,7 +18,7 @@ None recorded yet. `git-flow-master` reads the strategy and its policy from the 
 
 ## Known boilerplate-test exclusions (this repository)
 
-The root `test` script skips two groups of boilerplate maintainer tests that fail on a fresh scaffold, whatever the app code does: the `local_build` writer tests (`cli/lib/stack-descriptor.test.ts`, which expect a bare boolean line in `.agents/project.yaml` while the shipped file carries a trailing comment) and the browser disk-profile parity test (`cli/lib/updater-parity.test.ts`, tripped by a community skill the installer adds). Remove the `--test-name-pattern` guard in `package.json` once the boilerplate fixes both.
+The root `test` script skips four boilerplate maintainer tests that fail on a fresh scaffold, whatever the app code does: the `local_build` writer tests (`cli/lib/stack-descriptor.test.ts`, which expect a bare boolean line in `.agents/project.yaml` while the shipped file carries a trailing comment) the browser disk-profile parity test (`cli/lib/updater-parity.test.ts`, tripped by a community skill the installer adds), and two `git:policy` tests that assert the maintainer repo's own policy files (`evidence gate of this repo`, `back-fill of merge_mode`). Remove the `--test-name-pattern` guard in `package.json` once the boilerplate fixes them.
 
 ## Project context skills
 
