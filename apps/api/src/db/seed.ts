@@ -51,6 +51,16 @@ export async function resetAndSeed(db: Db, opts: SeedOptions): Promise<{ patient
   return seed(db, opts);
 }
 
+// One transaction, so an interrupted first boot leaves no empty schema behind that later boots would skip.
+export async function seedIfEmpty(db: Db, opts: SeedOptions): Promise<boolean> {
+  return db.tx(async (t) => {
+    if ((await t.query("SELECT to_regclass('public.users') AS t"))[0]?.t) return false;
+    await migrate(t);
+    await seed(t, opts);
+    return true;
+  });
+}
+
 async function seed(db: Db, opts: SeedOptions): Promise<{ patients: number; claims: number }> {
   const rnd = mulberry32(opts.seed);
   const pick = <T>(xs: readonly T[]): T => xs[Math.floor(rnd() * xs.length)] as T;

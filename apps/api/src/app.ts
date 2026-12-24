@@ -46,6 +46,13 @@ export function createApp(db: Db, cfg: Config) {
 
   app.use('*', cors());
 
+  // The web build calls /api/* (the Vite proxy strips it in dev), so the container has to strip it too.
+  app.all('/api/*', (c) => {
+    const url = new URL(c.req.url);
+    url.pathname = url.pathname.slice('/api'.length);
+    return app.fetch(new Request(url.toString(), c.req.raw));
+  });
+
   app.onError((err, c) => {
     if (err instanceof ApiError) return c.json({ error: { code: err.code, message: err.message } }, err.status);
     const code = (err as any)?.code as string | undefined;
