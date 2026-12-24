@@ -80,7 +80,7 @@ function Root() {
   const header = (
     <View style={[s.header, { backgroundColor: theme.surface, borderColor: theme.line }]}>
       <Text style={[s.brand, { color: theme.text }]} accessibilityRole="header">
-        ◆ Sapphire
+        ◆ UPEX Sapphire
       </Text>
       <View style={s.row}>
         <Pressable testID={TID.langEs} accessibilityLabel="ES" onPress={() => setLang('es')} style={[s.pill, { backgroundColor: lang === 'es' ? theme.brand : theme.neutralBg }]}>
@@ -473,7 +473,7 @@ const s = StyleSheet.create({
   fill: { flex: 1 },
   page: { padding: 16, gap: 12 },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 10, borderBottomWidth: StyleSheet.hairlineWidth },
-  brand: { fontSize: 20, fontWeight: '800' },
+  brand: { flexShrink: 1, fontSize: 20, fontWeight: '800' },
   row: { flexDirection: 'row', gap: 8, alignItems: 'center', flexWrap: 'wrap' },
   wrap: { flexDirection: 'row', gap: 8, flexWrap: 'wrap' },
   pill: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 999 },

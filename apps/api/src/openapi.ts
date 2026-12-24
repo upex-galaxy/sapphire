@@ -4,7 +4,7 @@ const op = (summary: string, secured = true) => ({ summary, ...(secured ? { secu
 
 export const openApiDocument = {
   openapi: '3.1.0',
-  info: { title: 'Sapphire API', version: '0.1.0', description: 'Health and insurance practice API for UPEX Dojo. Money is integer cents.' },
+  info: { title: 'UPEX Sapphire API', version: '0.1.0', description: 'Health and insurance practice API for UPEX Dojo. Money is integer cents.' },
   components: { securitySchemes: { bearerAuth: { type: 'http', scheme: 'bearer' } } },
   paths: {
     '/health': { get: op('Liveness', false) },

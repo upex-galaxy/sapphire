@@ -40,7 +40,7 @@ export function Providers({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    document.title = lang === 'es' ? 'Sapphire — Clínica y seguro' : 'Sapphire — Clinic and insurance';
+    document.title = lang === 'es' ? 'UPEX Sapphire — Clínica y seguro' : 'UPEX Sapphire — Clinic and insurance';
   }, [lang]);
 
   const setLang = useCallback((l: Lang) => {

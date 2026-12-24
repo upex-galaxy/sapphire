@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/sapphire-logo.svg" alt="Sapphire" width="96" height="96" />
+<img src="docs/sapphire-logo.svg" alt="UPEX Sapphire" width="96" height="96" />
 
-# Sapphire
+# UPEX Sapphire
 
 **A health and insurance platform built to be tested.** Web, API, database and mobile, with fixed business rules and known defects, for the six testing layers of UPEX Dojo.
 

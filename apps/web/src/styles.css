@@ -124,6 +124,7 @@ td.num,
   flex-wrap: wrap;
 }
 .brand {
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
