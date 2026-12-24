@@ -2,7 +2,7 @@ import { beforeAll, describe, expect, test } from 'bun:test';
 import { createApp } from '../src/app.ts';
 import { loadConfig } from '../src/config.ts';
 import { migrate, openPglite, type Db } from '../src/db/index.ts';
-import { DEMO_PASSWORD, resetAndSeed } from '../src/db/seed.ts';
+import { DEMO_PASSWORD, resetAndSeed, seedIfEmpty } from '../src/db/seed.ts';
 
 let db: Db;
 let app: ReturnType<typeof createApp>;
@@ -158,5 +158,32 @@ describe('K-4 check-in and ops', () => {
     await call('/admin/reset', { json: { profile: 'clean', seed: 7 } });
     const b = JSON.stringify(await db.query('SELECT full_name, birth_date FROM patients ORDER BY id'));
     expect(a).toBe(b);
+  });
+});
+
+describe('container deployment', () => {
+  test('the /api prefix used by the web build reaches the same routes', async () => {
+    expect((await call('/api/health')).body.status).toBe('ok');
+    const login = await call('/api/auth/login', { json: { email: 'patient@sapphire.test', password: DEMO_PASSWORD } });
+    expect(login.status).toBe(200);
+    expect((await call('/api/claims?status=SUBMITTED', { token: login.body.token })).status).toBe(200);
+  });
+  test('first boot seeds an empty database once and never again', async () => {
+    const fresh = await openPglite();
+    const opts = { seed: 42, profile: 'clean' as const, referenceNow: new Date(loadConfig({}).referenceNow) };
+    const count = async () => (await fresh.query('SELECT count(*)::int AS n FROM appointments'))[0]!.n as number;
+    expect(await seedIfEmpty(fresh, opts)).toBe(true);
+    await fresh.query("UPDATE patients SET full_name = 'kept' WHERE id = 1");
+    const before = await count();
+    expect(await seedIfEmpty(fresh, opts)).toBe(false);
+    expect(await count()).toBe(before);
+    expect((await fresh.query('SELECT full_name FROM patients WHERE id = 1'))[0]!.full_name).toBe('kept');
+    await fresh.close();
+  });
+  test('a failed first boot leaves no schema, so the next boot retries', async () => {
+    const fresh = await openPglite();
+    await expect(seedIfEmpty(fresh, { seed: 42, profile: 'clean', referenceNow: new Date('invalid') })).rejects.toThrow();
+    expect((await fresh.query("SELECT to_regclass('public.users') AS t"))[0]!.t).toBeNull();
+    await fresh.close();
   });
 });

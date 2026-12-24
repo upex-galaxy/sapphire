@@ -38,6 +38,18 @@ bun run sapphire:mobile              # Expo dev server
 
 Demo accounts share the password `Sapphire123!`: `patient@sapphire.test`, `reception@sapphire.test`, `analyst@sapphire.test` (more in [`docs/stories`](docs/stories/README.md)).
 
+## Deploy on Railway
+
+`railway.toml` builds the `Dockerfile` and checks `/health`. Add a Postgres service and set these variables on the app service:
+
+| Variable | Value |
+| --- | --- |
+| `DATABASE_URL` | reference to the Postgres service, `${{Postgres.DATABASE_URL}}` |
+| `JWT_SECRET` | a long random string (the built-in default is public) |
+| `ENABLE_ADMIN` | `false`, or keep it on and set `ADMIN_TOKEN` (`/admin/reset` wipes the data) |
+
+Railway injects `PORT`. The first boot on an empty database migrates and seeds it; later boots leave the data alone. The `dq_reader` password is public, so do not expose the database on a public host unless the data-quality lab needs it.
+
 ## Reset and defect profiles
 
 ```bash
